@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SOJAN'S DECODER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #22223b;
+            --secondary: #4a4e69;
+            --accent: #9a8c98;
+            --bg: #f2e9e4;
+            --button: #c9ada7;
+            --button-hover: #22223b;
+            --button-text: #fff;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            margin-top: 2rem;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            color: var(--secondary);
+        }
+        .container {
+            width: 95%;
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(34,34,59,0.08);
+            padding: 2rem 1rem 2.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        video {
+            border: 3px solid var(--accent);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            background: #000;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 8px rgba(74,78,105,0.08);
+        }
+        #capture-button {
+            background: var(--button);
+            color: var(--button-text);
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 8px rgba(154,140,152,0.08);
+        }
+        #capture-button:hover, #capture-button:focus {
+            background: var(--button-hover);
+            color: var(--button-text);
+        }
+        #copy-code-button {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        #copy-code-button:hover, #copy-code-button:focus {
+            background: var(--button-hover);
+        }
+        p {
+            margin: 1.2rem 0 0.5rem 0;
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+        textarea {
+            width: 100%;
+            max-width: 600px;
+            min-height: 100px;
+            height: 120px;
+            margin-top: 0.5rem;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 1rem;
+            resize: vertical;
+            background: #faf9f6;
+            color: var(--primary);
+            box-sizing: border-box;
+        }
+        @media (max-width: 900px) {
+            .container {
+                max-width: 95vw;
+                padding: 1.2rem 0.5rem 2rem 0.5rem;
+            }
+            video {
+                max-width: 100%;
+            }
+            textarea {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.3rem;
+            }
+            .container {
+                padding: 1rem 0.2rem 1.5rem 0.2rem;
+            }
+            video {
+                border-width: 2px;
+                border-radius: 8px;
+            }
+            #capture-button {
+                padding: 0.7rem 1.2rem;
+                font-size: 1rem;
+            }
+            textarea {
+                font-size: 0.95rem;
+                padding: 0.7rem;
+                min-height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>SOJAN'S DECODER</h1>
+    <div class="container">
+        <video id="camera-feed" width="640" height="480" autoplay></video>
+        <button id="capture-button">Convert to Code</button>
+        <p>Copy the code below and paste it in Sojan's Encoder</p>
+        <textarea id="output-code" readonly></textarea>
+        <canvas id="hidden-canvas" style="display:none;"></canvas>
+        <button id="copy-code-button">Copy Code</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
